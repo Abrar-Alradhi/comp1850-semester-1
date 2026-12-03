@@ -14,3 +14,5 @@ SELECT restaurant_id, MAX(price) AS highest_price FROM menu_items GROUP BY resta
 SELECT status, COUNT(*) AS status_count FROM orders GROUP BY status;
 
 SELECT restaurant_id, COUNT(*), COUNT(driver_id) AS total_drivers FROM orders GROUP BY restaurant_id;
+
+--because a customer has many orders, and if we do that we need to place nany order is in the customer table, the other way around is better
