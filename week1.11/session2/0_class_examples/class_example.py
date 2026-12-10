@@ -7,7 +7,7 @@ You can use conn.rollback() if you prefer not to commit the change.
 import sqlite3
 
 conn = sqlite3.connect("leeds_eats.db")
-
+#cuisine = input("Enter a cuisisne type:")
 query = "SELECT name FROM restaurants WHERE cuisine = ?;"
 rows = conn.execute(query, ("Thai",)).fetchall() # note the , which makes it into a tuple!
 

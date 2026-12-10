@@ -13,7 +13,17 @@ def customers_without_eat_points(conn):
 
     Shows each customer's name and email, so marketing can invite them.
     """
-    print("Not written yet.")
+    query = """
+    SELECT c.name, c.email 
+    FROM cusromers 
+    LEFT JOIN  loyalty_accounts l ON c.customers_id = l.customer_id
+    WHERE L.account_id IS NULL
+
+    """
+    rows = conn.execute(query).fetchall()
+    if not rows:
+        print()
+    #print("Not written yet.")
 
 
 def reward_usage(conn):
